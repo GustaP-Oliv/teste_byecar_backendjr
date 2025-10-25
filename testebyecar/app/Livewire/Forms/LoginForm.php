@@ -22,7 +22,7 @@ class LoginForm extends Form
     public bool $remember = false;
 
     /**
-     * Attempt to authenticate the request's credentials.
+     * FILE NÃO USADO NA APLICAÇÃO
      *
      * @throws \Illuminate\Validation\ValidationException
      */

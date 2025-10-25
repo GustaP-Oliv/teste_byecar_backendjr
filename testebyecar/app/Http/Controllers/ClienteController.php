@@ -5,76 +5,66 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Cliente;
 
+//esse controlador vai ser responsável pelas ações relacionadas aos clientes
 class ClienteController extends Controller
 {
-    public function index()
-    {
-        $Clientes = Cliente::get();
-        return view('cliente.index');
-    }
 
-    public function create(Request $request)
-    {
-        return view('cliente.create');
-    }
-
-    public function read(Request $request)
-    {
-        $cliente = Cliente::find($request->id);
-        return view('cliente.read', compact('cliente'));
-    }
-
+    // Criar Cliente
     public function store(Request $request)
     {
-        $cliente = new Cliente();
-        $cliente->nome = $request->nome;
-        $cliente->email = $request->email;
-        $cliente->cpf = $request->cpf;
-        $cliente->telefone = $request->telefone;
-        $cliente->estado = $request->estado;
-        $cliente->cidade = $request->cidade;
-        $cliente->cep = $request->cep;
-        $cliente->save();
+        $request->validate([
+            'nome' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:clientes',
+            'cpf' => 'required|string|max:14|unique:clientes',
+            'telefone' => 'required|string|max:15',
+            'estado' => 'required|string|max:2',
+            'cidade' => 'required|string|max:100',
+            'cep' => 'required|string|max:9',
+        ]);
+        Cliente::create($request->all());
+       
+        return redirect()->route('clientes.index')
+        ->with ('Cliente criado com sucesso!');
 
-        return redirect()->route('cliente lista')
-        ->with ('Cliente criado!');
     }
 
-    public function show(Request $request)
+    //criar novo cliente
+    public function create()
     {
-        $cliente = Cliente::find($request->id);
-        return view('cliente.show', compact('cliente'));
+        return view('clientes.create');
     }
 
-    public function edit(Request $request)
+    // Listar Cliente
+    public function index()
     {
-        $cliente = Cliente::find($request->id);
-        return view('cliente.edit', compact('cliente'));
+        $clientes = Cliente::all();
+        return view('clientes.index', compact('clientes'));
     }
 
-    public function update(Request $request, $id)
-    {
-        $cliente = Cliente::find($request->id);
-        $cliente->nome = $request->nome;
-        $cliente->email = $request->email;
-        $cliente->cpf = $request->cpf;
-        $cliente->telefone = $request->telefone;
-        $cliente->estado = $request->estado;
-        $cliente->cidade = $request->cidade;
-        $cliente->cep = $request->cep;
-        $cliente->save();
 
+    // Atualizar Cliente
+    public function update(Request $request, Cliente $cliente)
+    {
+        
+        $request->validate([
+            'nome' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:clientes,email,' . $cliente->id,
+            'cpf' => 'required|string|max:14|unique:clientes,cpf,' . $cliente->id,
+            'telefone' => 'required|string|max:15',
+            'estado' => 'required|string|max:2',
+            'cidade' => 'required|string|max:100',
+            'cep' => 'required|string|max:9',
+        ]);
         $cliente->update($request->all());
-
-        return redirect()->route('cliente lista')
-        ->with ('Cliente atualizado!');
-    }
-
-     public function destroy(Request $request)
+        return redirect()->route('clientes.index')
+        ->with('Cliente atualizado com sucesso!'); }
+        
+    // Deletar Cliente
+    public function destroy($id)
     {
-        $cliente = Cliente::find($request->id)->delete();
-        return view('cliente.edit', compact('cliente'))
-        ->with ('Cliente deletado!');
-    }
-
+        $cliente = Cliente::findOrFail($id);
+        $cliente->delete();
+        return redirect()->route('clientes.index')
+        ->with('Cliente deletado com sucesso!');
+}
 }

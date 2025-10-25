@@ -2,20 +2,23 @@
 
 namespace App\Http\Controllers;
 
+// Importa as classes e serviços necessários do Laravel
 use Illuminate\Http\Request;
 use App\Models\Usuário;
-use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session; 
 
+/*controlador principal para autenticação e gerenciamento de usuários. Era para ser authcontroller, mas por não entender
+muito bem o laravel no início, eu coloquei esse nome e por medo de precisar fazer tudo de novo e perder tempo eu
+mantive ele*/
 class Testebyecar extends Controller
-{
+{// método para exibir a página de login
     public function login()
     {return view("auth.login");}
-
+// método para exibir a página de registro
     public function registro()
     {return view("auth.registro");}
-
+// método para registrar um novo usuário
     public function registrousuario(Request $request)
    {$request->validate([
         'name' => 'required|string|',

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Session;
 class Logout
 {
     /**
-     * Log the current user out of the application.
+     * FILE NÃO USADO NA APLICAÇÃO
      */
     public function __invoke(): void
     {

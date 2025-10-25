@@ -1,3 +1,5 @@
+<!-- nesse arquivo foi criado o layout da página de registro  -->
+
 <!doctype html>
 <html lang="en">
   
@@ -25,7 +27,7 @@
     @endif
         
  <form action="{{ route('registro.usuario') }}" method="POST">
-   @csrf
+   @csrf //para evitar ataques mal intencionados
        
     <div class="form-group">
  <label for="name">Nome Completo</label>

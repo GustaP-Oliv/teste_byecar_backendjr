@@ -1,55 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Usuários</title>
+  <title>Editar Usuário</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-  
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-    <h4>Editar</h4>
-    <a href="{{usuario atualizar}}" class="btn btn-success btn btn-sn">Voltar</a>
-    
-    <form action="{{ route('usuario atualizar', $usuario->id) }}" method="POST">
-    @csrf
-    @method('PUT')
-    <div class="form-group">
-        <label for="nome">Nome</label> value="{{ $usuario->nome }}"
-        <input type="text" class="form-control" name="nome" placeholder="Nome">
-    </div>
-    <div class="form-group">
-        <label for="email">Email</label> value="{{ $usuario->email }}"
-        <input type="email" class="form-control" name="email" placeholder="Email">
-    </div>
-    <div class="form-group">
-        <label for="cpf">CPF</label> value="{{ $usuario->cpf }}"
-        <input type="text" class="form-control" name="cpf" placeholder="CPF">
-    </div>
-    <div class="form-group">
-        <label for="telefone">Telefone</label> value="{{ $usuario->telefone }}"
-        <input type="text" class="form-control" name="telefone" placeholder="Telefone">
-    </div>
-    <div class="form-group">
-        <label for="estado">Estado</label> value="{{ $usuario->estado }}"
-        <input type="text" class="form-control" name="estado" placeholder="Estado">
-    </div>
-    <div class="form-group">
-        <label for="cidade">Cidade</label> value="{{ $usuario->cidade }}"
-        <input type="text" class="form-control" name="cidade" placeholder="Cidade">
-    </div>
-    <div class="form-group">
-        <label for="cep">CEP</label> value="{{ $usuario->cep }}"
-        <input type="text" class="form-control" name="cep" placeholder="CEP">
-    </div>
-    <button type="submit" class="btn btn-primary">Salvar</button>
+
+  <div class="container mt-4">
+    <h4>Editar Usuário</h4>
+
+    <form action="{{ route('usuarios.update', $usuario->id) }}" method="POST">
+      @csrf
+      @method('PUT')
+
+      <div class="mb-3">
+        <label>Nome</label>
+        <input type="text" name="nome" class="form-control" value="{{ $usuario->nome }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ $usuario->email }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>CPF</label>
+        <input type="text" name="cpf" class="form-control" value="{{ $usuario->cpf }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Telefone</label>
+        <input type="text" name="telefone" class="form-control" value="{{ $usuario->telefone }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Estado</label>
+        <input type="text" name="estado" class="form-control" value="{{ $usuario->estado }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Cidade</label>
+        <input type="text" name="cidade" class="form-control" value="{{ $usuario->cidade }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>CEP</label>
+        <input type="text" name="cep" class="form-control" value="{{ $usuario->cep }}" required>
+      </div>
+
+      <button type="submit" class="btn btn-success">Atualizar</button>
+      <a href="{{ route('usuarios.index') }}" class="btn btn-secondary">Cancelar</a>
     </form>
-    
-    
-    <div/div>        
+  </div>
 
 </body>
 </html>

@@ -12,7 +12,7 @@ class VoltServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // file não usado na aplicação
     }
 
     /**

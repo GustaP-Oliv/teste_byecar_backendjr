@@ -1,53 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Vendas</title>
+  <title>Registrar Venda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-  
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-    <h4>Criar Vendas</h4>
-    <a href="{{route(vendas criar)}}" class="btn btn-success btn btn-sn">Voltar</a>
-    
-    <form action="" method="POST">
-    <div class="form-group">
-        <label for="nome">Nome</label>
-        <input type="text" class="form-control" name="nome" placeholder="Nome">
-    </div>
-    <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" class="form-control" name="email" placeholder="Email">
-    </div>
-    <div class="form-group">
-        <label for="cpf">CPF</label>
-        <input type="text" class="form-control" name="cpf" placeholder="CPF">
-    </div>
-    <div class="form-group">
-        <label for="telefone">Telefone</label>
-        <input type="text" class="form-control" name="telefone" placeholder="Telefone">
-    </div>
-    <div class="form-group">
-        <label for="estado">Estado</label>
-        <input type="text" class="form-control" name="estado" placeholder="Estado">
-    </div>
-    <div class="form-group">
-        <label for="cidade">Cidade</label>
-        <input type="text" class="form-control" name="cidade" placeholder="Cidade">
-    </div>
-    <div class="form-group">
-        <label for="cep">CEP</label>
-        <input type="text" class="form-control" name="cep" placeholder="CEP">
-    </div>
-    <button type="submit" class="btn btn-primary">Salvar</button>
+
+  <div class="container mt-4">
+    <h4>Nova Venda</h4>
+
+    <form action="{{ route('vendas.store') }}" method="POST">
+      @csrf
+
+      <div class="mb-3">
+        <label>Cliente</label>
+        <select name="cliente_id" class="form-control" required>
+          <option value="">Selecione um cliente</option>
+          @foreach($clientes as $cliente)
+            <option value="{{ $cliente->id }}">{{ $cliente->nome }}</option>
+          @endforeach
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label>Veículo</label>
+        <input type="text" name="veiculo" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Quantidade de Parcelas</label>
+        <input type="number" name="qtd_parcelas" class="form-control" min="1" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Preço Total (R$)</label>
+        <input type="number" step="0.01" name="preco_total" class="form-control" required>
+      </div>
+
+      <button type="submit" class="btn btn-success">Salvar</button>
+      <a href="{{ route('vendas.index') }}" class="btn btn-secondary">Voltar</a>
     </form>
-    
-    
-    <div/div>        
+  </div>
 
 </body>
 </html>

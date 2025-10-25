@@ -1,5 +1,5 @@
 <?php
-
+//
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -32,3 +32,21 @@ return new class extends Migration
         Schema::dropIfExists('clientes');
     }
 };
+
+/**
+* 
+ * SOBRE AS CLASSES IMPORTADAS:
+ *
+ * 1️ Illuminate\Database\Migrations\Migration  
+ *    -> Usada para todas as migrações de banco de dados no Laravel.  
+ *      
+ *
+ * 2️ Illuminate\Database\Schema\Blueprint  
+ *    -> Usada para definir a estrutura das tabelas no banco de dados
+ *      
+ *
+ * 3️ Illuminate\Support\Facades\Schema  
+ *    -> Usada para interação com bancos de dados, como por exemplo, na criação, modificação e exclusão de tabelas.
+ *      
+ * ===========================================================
+ */
